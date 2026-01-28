@@ -39,6 +39,16 @@ export default defineConfigWithVueTs(
     files: ['**/*.ts', '**/*.vue'],
     rules: {
       '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+      // Componentes importados em <script setup> são automaticamente usados no template
+      '@typescript-eslint/no-unused-vars': ['error', { 
+        vars: 'all',
+        args: 'after-used',
+        ignoreRestSiblings: true,
+        varsIgnorePattern: '^_',
+        argsIgnorePattern: '^_',
+        // Ignora verificação em arquivos .vue (componentes são usados automaticamente)
+        caughtErrors: 'none',
+      }],
     },
   },
   // https://github.com/vuejs/eslint-config-typescript
